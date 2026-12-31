@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: geopath-postgis
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-geopath}
+      POSTGRES_USER: ${POSTGRES_USER:-geopath}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your .env file}
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/postgres-postgis-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - geopath_pgdata:/var/lib/postgresql/data
+
+  web:
+    build: .
+    container_name: geopath-app
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      GEOPATH_SESSION_SECRET: ${GEOPATH_SESSION_SECRET:?Set GEOPATH_SESSION_SECRET in your .env file}
+      DATABASE_URL: postgres://${POSTGRES_USER:-geopath}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-geopath}
+    depends_on:
+      - postgres
+
+volumes:
+  geopath_pgdata:

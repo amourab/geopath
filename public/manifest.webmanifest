@@ -1,0 +1,17 @@
+{
+  "name": "GeoPath — The No-Return Geography Challenge",
+  "short_name": "GeoPath",
+  "description": "One map. One journey. No second visits. Interactive Hamiltonian path geography and strategy game.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

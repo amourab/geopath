@@ -1,0 +1,27 @@
+# Dependencies & builds
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local databases & raw geospatial download cache
+data/raw/
+data/geopath.sqlite*
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Environment files, keys & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
