@@ -995,7 +995,7 @@ export function GeoPathWorkspace() {
 
             {/* Unified Segmented Selector Pill: Region | Mode | Difficulty */}
             <div
-              className={`flex items-center rounded-xl border text-xs font-medium divide-x ${
+              className={`flex items-center rounded-xl border text-xs font-medium divide-x shrink-0 ${
                 darkMode
                   ? 'bg-slate-900/90 border-white/10 divide-white/10 text-slate-100'
                   : 'bg-slate-50 border-slate-200 divide-slate-200 text-slate-800'
@@ -1005,7 +1005,7 @@ export function GeoPathWorkspace() {
                 aria-label="Select region"
                 value={regionId}
                 onChange={(e) => handleSelectRegion(e.target.value)}
-                className="bg-transparent px-2.5 py-1.5 font-semibold focus:outline-none cursor-pointer max-w-[148px] sm:max-w-[185px] truncate"
+                className="bg-transparent px-2.5 py-1.5 font-semibold focus:outline-none cursor-pointer w-[138px] sm:w-[154px] truncate"
               >
                 <optgroup label="Countries" className="bg-slate-900 text-slate-100">
                   {countryRegions.map((r) => (
@@ -1027,7 +1027,7 @@ export function GeoPathWorkspace() {
                 aria-label="Select game mode"
                 value={mode}
                 onChange={(e) => handleSelectMode(e.target.value as GameMode)}
-                className="bg-transparent px-2.5 py-1.5 focus:outline-none cursor-pointer max-w-[110px] sm:max-w-[140px] truncate"
+                className="bg-transparent px-2 py-1.5 focus:outline-none cursor-pointer w-[94px] sm:w-[104px] truncate"
               >
                 {GAME_MODES.map((m) => (
                   <option key={m.id} value={m.id} className="bg-slate-900 text-slate-100">
@@ -1040,11 +1040,11 @@ export function GeoPathWorkspace() {
                 aria-label="Select difficulty"
                 value={difficulty}
                 onChange={(e) => handleSelectDifficulty(e.target.value as DifficultyLevel)}
-                className="bg-transparent px-2.5 py-1.5 focus:outline-none cursor-pointer hidden md:block min-w-[118px] shrink-0 whitespace-nowrap"
+                className="bg-transparent px-2 py-1.5 focus:outline-none cursor-pointer hidden md:block w-[108px] shrink-0"
               >
                 {Object.values(DIFFICULTY_PROFILES).map((d) => (
                   <option key={d.level} value={d.level} className="bg-slate-900 text-slate-100">
-                    {d.label} ×{d.multiplier}
+                    {d.label}
                   </option>
                 ))}
               </select>
@@ -1052,7 +1052,7 @@ export function GeoPathWorkspace() {
           </div>
 
           {/* Center: Quiet Typographic Telemetry Strip */}
-          <div className="hidden lg:flex items-center gap-5 text-xs">
+          <div className="hidden lg:flex items-center gap-3.5 text-xs shrink-0 whitespace-nowrap">
             <div className="flex items-baseline gap-1.5">
               <span className="text-[10px] uppercase tracking-wider opacity-50 font-semibold">Visited</span>
               <span className="font-mono font-bold text-sm" data-testid="hud-visited">
@@ -1297,7 +1297,7 @@ export function GeoPathWorkspace() {
               <button
                 type="button"
                 onClick={() => setShowAuthModal(true)}
-                className="ml-1 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                className="ml-1 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
               >
                 <User className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Sign In</span>
